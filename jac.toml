@@ -1,0 +1,49 @@
+[project]
+name = "maizeplan"
+version = "1.0.0"
+jac-version = "==0.40.4"
+default-app = "web"
+
+[apps.web]
+kind = "web-app"
+entry-point = "web.main"
+
+[apps.mobile]
+kind = "mobile"
+entry-point = "mobile.main"
+
+[apps.cli]
+kind = "cli"
+entry-point = "cli.main"
+
+[apps.planner]
+kind = "service"
+entry-point = "core.planner"
+route = "/api/planner"
+
+[dependencies.npm]
+react = "^19.2.0"
+react-dom = "^19.2.0"
+react-native-web = "^0.21.2"
+
+[dependencies.npm.dev]
+vite = "^6.4.1"
+"@vitejs/plugin-react" = "^4.2.1"
+typescript = "^5.3.3"
+"@types/react" = "^19.2.0"
+"@types/react-dom" = "^19.2.0"
+
+[client.app_meta_data]
+title = "MaizePlan — Your semester, in focus"
+description = "A personal coursework and deadline planner"
+
+[apps.planner.test]
+directories = ["core"]
+
+[apps.cli.test]
+directories = []
+
+# Single-user prototype. Keep it private by default.
+[serve]
+host = "127.0.0.1"
+port = 8000

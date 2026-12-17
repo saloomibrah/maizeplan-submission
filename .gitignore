@@ -1,0 +1,7 @@
+.jac/
+dist/
+node_modules/
+__pycache__/
+.env
+jac.local.toml
+.DS_Store
